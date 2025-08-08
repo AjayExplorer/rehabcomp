@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - RehabCompanion</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="bg-dark text-light">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-gradient">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">
+                <i class="bi bi-heart-pulse"></i> RehabCompanion
+            </a>
+            <div class="navbar-nav ms-auto">
+                <span class="nav-text me-3">Welcome, <span id="username">User</span>!</span>
+                <button class="btn btn-outline-light" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid py-4">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-lg-3 col-md-4">
+                <div class="card bg-darker border-0 shadow-lg mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title">Daily Quote</h5>
+                        <blockquote class="blockquote-footer mb-0">
+                            <p class="mb-2" id="dailyQuote">Loading inspirational quote...</p>
+                        </blockquote>
+                    </div>
+                </div>
+
+                <div class="card bg-darker border-0 shadow-lg">
+                    <div class="card-body">
+                        <h5 class="card-title">Quick Actions</h5>
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-outline-primary" onclick="showMoodModal()">
+                                <i class="bi bi-emoji-smile"></i> Track Mood
+                            </button>
+                            <button class="btn btn-outline-info" onclick="toggleChatbot()">
+                                <i class="bi bi-chat-dots"></i> Chat Support
+                            </button>
+                            <a href="/questionnaire" class="btn btn-outline-warning">
+                                <i class="bi bi-clipboard-check"></i> Retake Assessment
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-lg-9 col-md-8">
+                <!-- Stats Cards -->
+                <div class="row mb-4">
+                    <div class="col-lg-4 col-md-6 mb-3">
+                        <div class="card bg-darker border-0 shadow-lg">
+                            <div class="card-body text-center">
+                                <i class="bi bi-calendar-check display-4 text-success mb-2"></i>
+                                <h5 class="card-title">Days Active</h5>
+                                <h3 class="text-success" id="daysActive">0</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 mb-3">
+                        <div class="card bg-darker border-0 shadow-lg">
+                            <div class="card-body text-center">
+                                <i class="bi bi-heart-pulse display-4 text-info mb-2"></i>
+                                <h5 class="card-title">Average Mood</h5>
+                                <h3 class="text-info" id="averageMood">-</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 mb-3">
+                        <div class="card bg-darker border-0 shadow-lg">
+                            <div class="card-body text-center">
+                                <i class="bi bi-trophy display-4 text-warning mb-2"></i>
+                                <h5 class="card-title">Current Level</h5>
+                                <h3 class="text-warning" id="currentLevel">-</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mood Chart -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <div class="card bg-darker border-0 shadow-lg">
+                            <div class="card-header">
+                                <h5 class="mb-0">Mood Tracking (Last 7 Days)</h5>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="moodChart" width="400" height="200"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- My Journey Progress -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card bg-darker border-0 shadow-lg">
+                            <div class="card-header">
+                                <h5 class="mb-0">My Journey Progress</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="progress mb-3" style="height: 20px;">
+                                    <div class="progress-bar bg-gradient-success" role="progressbar" 
+                                         style="width: 0%" id="journeyProgress"></div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <h6>Milestones Achieved:</h6>
+                                        <ul id="milestones" class="list-unstyled">
+                                            <li><i class="bi bi-check-circle text-success me-2"></i> Completed Assessment</li>
+                                            <li><i class="bi bi-check-circle text-success me-2"></i> Started Journey</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h6>Next Goals:</h6>
+                                        <ul id="nextGoals" class="list-unstyled">
+                                            <li><i class="bi bi-circle text-muted me-2"></i> Track mood for 7 days</li>
+                                            <li><i class="bi bi-circle text-muted me-2"></i> Complete daily tasks</li>
+                                            <li><i class="bi bi-circle text-muted me-2"></i> Use chatbot support</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mood Tracking Modal -->
+    <div class="modal fade" id="moodModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content bg-darker border-0">
+                <div class="modal-header">
+                    <h5 class="modal-title">How are you feeling today?</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <p class="mb-4">Select your current mood level:</p>
+                    <div class="mood-selector">
+                        <div class="row">
+                            <div class="col" onclick="selectMood(1)">
+                                <div class="mood-option" data-mood="1">
+                                    <i class="bi bi-emoji-frown display-4 text-danger"></i>
+                                    <div>Very Bad</div>
+                                </div>
+                            </div>
+                            <div class="col" onclick="selectMood(2)">
+                                <div class="mood-option" data-mood="2">
+                                    <i class="bi bi-emoji-neutral display-4 text-warning"></i>
+                                    <div>Bad</div>
+                                </div>
+                            </div>
+                            <div class="col" onclick="selectMood(3)">
+                                <div class="mood-option" data-mood="3">
+                                    <i class="bi bi-emoji-neutral display-4 text-info"></i>
+                                    <div>Okay</div>
+                                </div>
+                            </div>
+                            <div class="col" onclick="selectMood(4)">
+                                <div class="mood-option" data-mood="4">
+                                    <i class="bi bi-emoji-smile display-4 text-primary"></i>
+                                    <div>Good</div>
+                                </div>
+                            </div>
+                            <div class="col" onclick="selectMood(5)">
+                                <div class="mood-option" data-mood="5">
+                                    <i class="bi bi-emoji-heart-eyes display-4 text-success"></i>
+                                    <div>Great</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbot Modal -->
+    <div class="modal fade" id="chatbotModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content bg-darker border-0">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="bi bi-robot me-2"></i> Support Chatbot
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="chatMessages" class="chat-messages mb-3" style="height: 300px; overflow-y: auto;">
+                        <div class="chat-message bot-message">
+                            <strong>Support Bot:</strong> Hello! I'm here to provide support and guidance. How can I help you today?
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <input type="text" class="form-control" id="chatInput" placeholder="Type your message...">
+                        <button class="btn btn-primary" type="button" onclick="sendMessage()">Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>

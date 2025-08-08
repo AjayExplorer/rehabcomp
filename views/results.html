@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Results - RehabCompanion</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="bg-dark text-light">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-gradient">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">
+                <i class="bi bi-heart-pulse"></i> RehabCompanion
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="/dashboard">Dashboard</a>
+                <button class="btn btn-outline-light ms-2" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        <!-- Header -->
+        <div class="row mb-4">
+            <div class="col-12 text-center">
+                <h1 class="h2 fw-bold mb-3">Your Assessment Results</h1>
+                <p class="lead">Based on your responses, here's what we've learned and how we can help</p>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-8">
+                <div class="card bg-darker border-0 shadow-lg" id="resultsCard">
+                    <div class="card-body p-5 text-center">
+                        <div id="resultsContent">
+                            <!-- Results will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recommendations -->
+        <div class="row">
+            <div class="col-12">
+                <nav>
+                    <div class="nav nav-pills nav-fill justify-content-center mb-4" id="nav-tab" role="tablist">
+                        <button class="nav-link active" id="nav-videos-tab" data-bs-toggle="tab" 
+                                data-bs-target="#nav-videos" type="button" role="tab">Self-Help Videos</button>
+                        <button class="nav-link" id="nav-tips-tab" data-bs-toggle="tab" 
+                                data-bs-target="#nav-tips" type="button" role="tab">Daily Tips</button>
+                        <button class="nav-link" id="nav-tasks-tab" data-bs-toggle="tab" 
+                                data-bs-target="#nav-tasks" type="button" role="tab">Daily Tasks</button>
+                    </div>
+                </nav>
+                <div class="tab-content" id="nav-tabContent">
+                    <!-- Videos Tab -->
+                    <div class="tab-pane fade show active" id="nav-videos" role="tabpanel">
+                        <div class="row g-4" id="videosContainer">
+                            <!-- Videos will be loaded here -->
+                        </div>
+                    </div>
+                    
+                    <!-- Tips Tab -->
+                    <div class="tab-pane fade" id="nav-tips" role="tabpanel">
+                        <div class="row g-4" id="tipsContainer">
+                            <!-- Tips will be loaded here -->
+                        </div>
+                    </div>
+                    
+                    <!-- Tasks Tab -->
+                    <div class="tab-pane fade" id="nav-tasks" role="tabpanel">
+                        <div class="row g-4" id="tasksContainer">
+                            <!-- Tasks will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Call to Action -->
+        <div class="row mt-5">
+            <div class="col-12 text-center">
+                <div class="card bg-gradient border-0">
+                    <div class="card-body p-4">
+                        <h3 class="h4 mb-3">Ready to Start Your Journey?</h3>
+                        <p class="mb-3">Your personalized dashboard awaits with daily tracking, chatbot support, and progress monitoring.</p>
+                        <a href="/dashboard" class="btn btn-light btn-lg px-4">Go to Dashboard</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <script src="/js/results.js"></script>
+</body>
+</html>

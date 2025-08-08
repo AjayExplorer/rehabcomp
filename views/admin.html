@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - RehabCompanion</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="bg-dark text-light">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-gradient">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">
+                <i class="bi bi-heart-pulse"></i> RehabCompanion Admin
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="/">Main Site</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        <div class="row mb-4">
+            <div class="col-12 text-center">
+                <h1 class="h2 fw-bold mb-3">Admin Dashboard</h1>
+                <p class="lead">Anonymous statistics and platform overview</p>
+            </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="row mb-5">
+            <div class="col-lg-3 col-md-6 mb-3">
+                <div class="card bg-darker border-0 shadow-lg">
+                    <div class="card-body text-center">
+                        <i class="bi bi-people display-4 text-primary mb-2"></i>
+                        <h5 class="card-title">Total Users</h5>
+                        <h3 class="text-primary" id="totalUsers">0</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-3">
+                <div class="card bg-darker border-0 shadow-lg">
+                    <div class="card-body text-center">
+                        <i class="bi bi-person-plus display-4 text-success mb-2"></i>
+                        <h5 class="card-title">New Users (30 days)</h5>
+                        <h3 class="text-success" id="recentUsers">0</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-3">
+                <div class="card bg-darker border-0 shadow-lg">
+                    <div class="card-body text-center">
+                        <i class="bi bi-shield-check display-4 text-info mb-2"></i>
+                        <h5 class="card-title">Low Risk</h5>
+                        <h3 class="text-success" id="lowCount">0</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-3">
+                <div class="card bg-darker border-0 shadow-lg">
+                    <div class="card-body text-center">
+                        <i class="bi bi-exclamation-triangle display-4 text-warning mb-2"></i>
+                        <h5 class="card-title">Moderate Risk</h5>
+                        <h3 class="text-warning" id="moderateCount">0</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts and Analytics -->
+        <div class="row mb-4">
+            <div class="col-lg-8">
+                <div class="card bg-darker border-0 shadow-lg">
+                    <div class="card-header">
+                        <h5 class="mb-0">Risk Level Distribution</h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="riskChart" width="400" height="200"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card bg-darker border-0 shadow-lg">
+                    <div class="card-header">
+                        <h5 class="mb-0">High Risk Users</h5>
+                    </div>
+                    <div class="card-body text-center">
+                        <i class="bi bi-exclamation-circle display-1 text-danger mb-3"></i>
+                        <h3 class="text-danger" id="highCount">0</h3>
+                        <p class="text-muted">Users requiring immediate attention</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content Management -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card bg-darker border-0 shadow-lg">
+                    <div class="card-header">
+                        <h5 class="mb-0">Content Management</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted mb-4">Manage resources and content for different risk levels</p>
+                        
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <div class="card bg-success bg-opacity-10 border-success">
+                                    <div class="card-body">
+                                        <h6 class="text-success">Low Risk Resources</h6>
+                                        <p class="small">Preventive content and maintaining healthy habits</p>
+                                        <button class="btn btn-success btn-sm">Manage Content</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="card bg-warning bg-opacity-10 border-warning">
+                                    <div class="card-body">
+                                        <h6 class="text-warning">Moderate Risk Resources</h6>
+                                        <p class="small">Intervention strategies and coping mechanisms</p>
+                                        <button class="btn btn-warning btn-sm">Manage Content</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="card bg-danger bg-opacity-10 border-danger">
+                                    <div class="card-body">
+                                        <h6 class="text-danger">High Risk Resources</h6>
+                                        <p class="small">Crisis support and professional referrals</p>
+                                        <button class="btn btn-danger btn-sm">Manage Content</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/js/admin.js"></script>
+</body>
+</html>
